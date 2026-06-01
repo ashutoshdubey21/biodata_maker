@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Biodata Maker</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://unpkg.com/jspdf@latest/dist/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas-pro@latest/dist/html2canvas-pro.min.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Marriage biodata</p>
+          <h1>Biodata Maker</h1>
+        </div>
+        <div class="topbar-actions" aria-label="Biodata actions">
+          <button class="icon-button" id="reset-data" type="button" aria-label="Reset demo data" title="Reset demo data">
+            <span aria-hidden="true">↺</span>
+          </button>
+          <button class="action-button" id="download-pdf" type="button">
+            <span aria-hidden="true">⬇</span>
+            Download PDF
+          </button>
+          <button class="primary-button" id="add-person" type="button">
+            <span aria-hidden="true">+</span>
+            Add
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="people-panel" aria-label="People">
+          <div class="panel-heading">
+            <h2>People</h2>
+            <span id="person-count">0</span>
+          </div>
+          <div class="gender-filter" role="group" aria-label="Filter people">
+            <button class="filter-button active" type="button" data-filter="all">All</button>
+            <button class="filter-button" type="button" data-filter="female">Female</button>
+            <button class="filter-button" type="button" data-filter="male">Male</button>
+          </div>
+          <div class="people-list" id="people-list"></div>
+        </aside>
+
+        <section class="editor-panel" aria-label="Biodata editor">
+          <div class="panel-heading">
+            <h2>Edit Biodata</h2>
+            <button class="text-button danger" id="delete-person" type="button">Delete</button>
+          </div>
+
+          <div class="template-picker" id="template-picker" role="tablist" aria-label="Templates"></div>
+
+          <form id="biodata-form" autocomplete="off">
+            <section class="form-section">
+              <div class="section-title">
+                <h3>Identity</h3>
+              </div>
+              <div class="field-grid two-col">
+                <label class="field">
+                  <span>Name</span>
+                  <input name="name" type="text" />
+                </label>
+                <label class="field">
+                  <span>Gender</span>
+                  <select name="gender">
+                    <option value="female">Female</option>
+                    <option value="male">Male</option>
+                  </select>
+                </label>
+              </div>
+              <label class="photo-input">
+                <span>Photo</span>
+                <input id="photo-upload" type="file" accept="image/*" />
+              </label>
+            </section>
+
+            <div id="dynamic-fields"></div>
+          </form>
+        </section>
+
+        <section class="preview-panel" aria-label="Biodata preview">
+          <div class="preview-toolbar">
+            <div>
+              <p class="eyebrow">Live preview</p>
+              <h2 id="preview-name">Biodata</h2>
+            </div>
+          </div>
+          <div class="preview-stage">
+            <article class="biodata-sheet template-floral" id="biodata-preview" aria-label="Selected biodata"></article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- PDF Generation Overlay -->
+    <div class="pdf-overlay" id="pdf-overlay" aria-hidden="true">
+      <div class="pdf-overlay-content">
+        <div class="pdf-spinner"></div>
+        <h3 id="pdf-status">Generating PDF...</h3>
+        <p id="pdf-substatus">Capturing biodata at high resolution</p>
+        <div class="pdf-progress-bar">
+          <div class="pdf-progress-fill" id="pdf-progress"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
